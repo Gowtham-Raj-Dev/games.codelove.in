@@ -19,6 +19,7 @@ const LIBRARY = [
 /** Who runs the site, how to reach them and the policies. */
 const ABOUT = [
   { href: "/about/", label: "About" },
+  { href: "/community/", label: "Community" },
   { href: "/contact/", label: "Contact" },
   { href: "/privacy/", label: "Privacy policy" },
   { href: "/terms/", label: "Terms of use" },

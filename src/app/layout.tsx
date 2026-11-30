@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/json-ld";
 import { SiteChrome } from "@/components/site-chrome";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import RouteScrollReset from "@/components/RouteScrollReset";
 import { ADSENSE_CLIENT } from "@/lib/adsense";
 import { DEFAULT_IMAGE, ROBOTS } from "@/lib/seo";
 import { absoluteUrl, CODELOVE, SITE } from "@/lib/site";
@@ -120,6 +121,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <JsonLd data={siteJsonLd} />
         <FirebaseAnalytics />
+        <RouteScrollReset />
         <a
           href="#main"
           className="sr-only z-50 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
