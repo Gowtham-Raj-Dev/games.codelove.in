@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Writes public/sitemap.xml before every build: the home page, every game's page and its player (a coming-soon game
- * lists only its page: its player is a placeholder), then every other fixed page (about / contact / privacy …, found from
+ * Writes public/sitemap.xml before every build: the home page, every game's page and its player (coming-soon games
+ * are left out: they are noindex placeholders), then every other fixed page (about / contact / privacy …, found from
  * the folders in src/app that have a page.tsx). A game is a folder in src/app with a play/ route.
  * Every URL gets today's date as <lastmod> (set at build time), changefreq "daily" and priority 1.0. Paths end in a
  * slash, like the canonical URLs (next.config trailingSlash).
@@ -27,7 +27,7 @@ const pages = folders
   .filter((name) => !isGame(name) && !/^[[(_]/.test(name) && fs.existsSync(path.join(APP, name, "page.tsx")))
   .sort();
 
-/** A coming-soon game's play/ route is only a placeholder, so it stays out of the sitemap (its game page stays in). */
+/** A coming-soon game is only a placeholder (both pages are noindex), so it stays out of the sitemap. */
 const isComingSoon = (slug) => {
   const file = path.join(ROOT, "src", "components", "games", slug, "manifest.ts");
   return fs.existsSync(file) && /comingSoon:\s*true/.test(fs.readFileSync(file, "utf8"));
@@ -36,7 +36,8 @@ const isComingSoon = (slug) => {
 const lastmod = new Date().toISOString().slice(0, 10);
 const paths = [
   "/",
-  ...games.flatMap((slug) => (isComingSoon(slug) ? [`/${slug}/`] : [`/${slug}/`, `/${slug}/play/`])),
+  // Coming-soon games are noindex placeholders, so neither their page nor their player is listed.
+  ...games.flatMap((slug) => (isComingSoon(slug) ? [] : [`/${slug}/`, `/${slug}/play/`])),
   ...pages.map((name) => `/${name}/`),
 ];
 

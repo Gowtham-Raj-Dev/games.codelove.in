@@ -32,6 +32,7 @@ export function playMetadata(game: GameEntry): Metadata {
     return {
       ...pageMetadata({ title: `${game.title} — Coming Soon`, description: game.description, path: `/${game.slug}/play/` }),
       ...credits,
+      robots: { index: false, follow: true },
     };
   }
   return {

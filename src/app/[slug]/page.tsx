@@ -31,6 +31,8 @@ export async function generateMetadata({ params }: PageProps<"/[slug]">): Promis
     return {
       ...pageMetadata({ title: `${game.title} — Coming Soon`, description: game.description, path: `/${game.slug}/` }),
       ...credits,
+      // Placeholder until the game ships: kept out of Google so it doesn't count as thin content.
+      robots: { index: false, follow: true },
     };
   }
   const name = game.title.toLowerCase();
