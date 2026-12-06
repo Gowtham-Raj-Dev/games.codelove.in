@@ -41,6 +41,9 @@
     "vendor",
     ".cache",
     "out",
-    "android"
+    "android",
+    "src/components/games/aisle-zero/**",
+    "src/components/games/castaway/**",
+    "src/components/games/sky-courier/**"
   ]
 }
