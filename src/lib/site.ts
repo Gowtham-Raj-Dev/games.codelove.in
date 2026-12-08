@@ -43,6 +43,11 @@ export const MODELS_SITE = { name: "models.codelove.in", url: "https://models.co
 /** Absolute URL of a page on the model library, e.g. modelsUrl("/models/"). */
 export const modelsUrl = (path = "/") => `${MODELS_SITE.url}${path}`;
 
+/** VOLTARC, our arcade with thousands of free browser games: where "want more games?" sends people.
+ * The utm tag lets VOLTARC's tracker show games.codelove.in as the source. */
+export const VOLTARC = { name: "VOLTARC", url: "https://voltarc.codelove.in" };
+export const voltarcUrl = (from: string) => `${VOLTARC.url}/?utm_source=games.codelove.in&utm_medium=${encodeURIComponent(from)}`;
+
 /**
  * CodeLove, the network this site is part of: its main site and its other tools, linked from the footer.
  */

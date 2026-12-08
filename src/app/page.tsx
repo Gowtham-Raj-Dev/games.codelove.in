@@ -4,6 +4,7 @@ import { ArrowRight, BadgeCheck, Boxes, Download, Gamepad2, MonitorSmartphone, M
 import { GameCard } from "@/components/game-card";
 import { GameCardPreview } from "@/components/game-card-preview";
 import { JsonLd } from "@/components/json-ld";
+import { MoreGamesBanner } from "@/components/more-games";
 import { asset } from "@/lib/asset";
 import { formatNumber } from "@/lib/catalog";
 import { androidApp } from "@/lib/game-apps";
@@ -294,6 +295,8 @@ export default function GamesPage() {
           ))}
         </div>
       </section>
+
+      <MoreGamesBanner from="home" className="mt-12" />
 
       {onAndroid.length > 0 && (
         <section className="mt-12 flex flex-wrap items-center gap-4 rounded-2xl border-2 border-fg bg-surface px-5 py-4 sm:px-6">

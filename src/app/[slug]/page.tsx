@@ -7,6 +7,7 @@ import { AppStats } from "@/components/app-stats";
 import { ComingSoonArt, GameCard } from "@/components/game-card";
 import { GameTrailer } from "@/components/game-trailer";
 import { JsonLd } from "@/components/json-ld";
+import { MoreGamesBanner } from "@/components/more-games";
 import { asset } from "@/lib/asset";
 import { androidApp } from "@/lib/game-apps";
 import { formatBytes, formatNumber } from "@/lib/catalog";
@@ -498,6 +499,8 @@ export default async function GameDetailsPage({ params }: PageProps<"/[slug]">) 
           ))}
         </div>
       </section>
+
+      <MoreGamesBanner from={`game_${game.slug}`} className="mt-10" />
     </div>
   );
 }

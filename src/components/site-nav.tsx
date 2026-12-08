@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { Boxes, Play } from "lucide-react";
+import { Boxes, Gamepad2, Play } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { games } from "@/lib/games";
-import { modelsUrl } from "@/lib/site";
+import { modelsUrl, voltarcUrl } from "@/lib/site";
 
 /** Sections of the home page. "Coming soon" is listed only while a game is still being built. */
 const sections = () => [
@@ -27,6 +27,12 @@ export function SiteNav() {
         className="ml-1 hidden items-center gap-1.5 rounded-full border-2 border-fg bg-surface px-3.5 py-1 font-medium text-fg transition hover:bg-accent-2 hover:text-ink sm:inline-flex"
       >
         <Boxes className="size-3.5 text-accent" /> 3D models
+      </a>
+      <a
+        href={voltarcUrl("header")}
+        className="ml-1 hidden items-center gap-1.5 rounded-full border-2 border-fg bg-surface px-3.5 py-1 font-medium text-fg transition hover:bg-accent-2 hover:text-ink md:inline-flex"
+      >
+        <Gamepad2 className="size-3.5 text-accent" /> More games
       </a>
       <ThemeToggle />
       <Link
