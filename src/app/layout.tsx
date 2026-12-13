@@ -34,7 +34,7 @@ const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.name} — Free 3D Games Online`,
+    default: `Free 3D Browser Games — Play Instant Online (No Download, Unblocked) | ${SITE.name}`,
     template: `%s | ${SITE.name}`,
   },
   description: SITE.description,

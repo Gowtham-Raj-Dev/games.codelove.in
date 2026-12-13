@@ -30,7 +30,7 @@ export function playMetadata(game: GameEntry): Metadata {
   const credits = { authors: [{ name: SITE.author, url: SITE.authorUrl }], creator: SITE.author, publisher: SITE.brand };
   if (game.comingSoon) {
     return {
-      ...pageMetadata({ title: `${game.title} — Coming Soon`, description: game.description, path: `/${game.slug}/play/` }),
+      ...pageMetadata({ title: `Play ${game.title} — Coming Soon`, description: game.description, path: `/${game.slug}/play/` }),
       ...credits,
       robots: { index: false, follow: true },
     };
