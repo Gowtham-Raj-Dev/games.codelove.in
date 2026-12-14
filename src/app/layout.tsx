@@ -11,6 +11,7 @@ import { DEFAULT_IMAGE, ROBOTS } from "@/lib/seo";
 import { absoluteUrl, CODELOVE, SITE } from "@/lib/site";
 import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
+import { ADMAVEN_SCRIPT } from "@/lib/admaven";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -115,6 +116,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* CodeLove Analytics (admin.codelove.in). async, not defer: React treats <script async src> as a resource and
             skips it during hydration; a defer script gets compared with the script AdSense inserts into <head>. */}
         <script async src="https://admin.codelove.in/t.js" />
+        {/* AdMaven Pop + Floater: switch on or off in src/lib/admaven.ts */}
+        {ADMAVEN_SCRIPT ? <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: ADMAVEN_SCRIPT }} /> : null}
       </head>
       <body className="flex min-h-full flex-col">
         {/* First in <body>, not in <head>: AdSense adds its own scripts to <head>, which React would then compare with this one. */}
