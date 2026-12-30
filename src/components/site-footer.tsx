@@ -19,7 +19,6 @@ const LIBRARY = [
 /** Who runs the site, how to reach them and the policies. */
 const ABOUT = [
   { href: "/about/", label: "About" },
-  { href: "/community/", label: "Community" },
   { href: "/contact/", label: "Contact" },
   { href: "/privacy/", label: "Privacy policy" },
   { href: "/terms/", label: "Terms of use" },
@@ -108,19 +107,8 @@ export function SiteFooter() {
               ))}
             </ul>
           </div>
-          {/* The CodeLove network: the main site, its other tools and the guides there about these games. */}
-          <nav aria-label={`${CODELOVE.name} network`}>
-            <h2 className={heading}>{CODELOVE.name} network</h2>
-            <ul className="space-y-2.5 text-sm text-muted">
-              {[{ name: CODELOVE.name, url: CODELOVE.url }, ...CODELOVE.tools].map((site) => (
-                <li key={site.url}>
-                  <a href={site.url} className="transition-colors hover:text-fg">
-                    {site.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <h2 className={`${heading} mt-8`}>Guides</h2>
+          <nav aria-label="Guides">
+            <h2 className={heading}>Guides</h2>
             <ul className="space-y-2.5 text-sm text-muted">
               {CODELOVE.guides.map((guide) => (
                 <li key={guide.url}>
@@ -131,34 +119,47 @@ export function SiteFooter() {
               ))}
             </ul>
           </nav>
-          {/* The parent brand, bottom right on desktop, on a row of its own under the link columns (the network column with its
-              guides can be as tall as the Play list). Two files: dark lettering for the cream theme, white for the dark one. */}
-          <div className="col-span-2 flex flex-col gap-3 lg:col-span-4 lg:flex-row lg:items-center lg:justify-end lg:gap-6">
-          {/* What CodeLove is, in one line — same text on every CodeLove site. */}
-          <p className="max-w-md text-sm leading-relaxed text-muted lg:order-first lg:text-right">
-            CodeLove makes free web tools, apps and games for creators, students and developers — simple to use, no hidden
-            fees.
-          </p>
-          <a href={CODELOVE.url} aria-label={`${CODELOVE.name} — codelove.in`} className="w-fit shrink-0">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={asset("/codelove/codelove-footer-on-light.png")}
-              alt={CODELOVE.name}
-              width={704}
-              height={144}
-              loading="lazy"
-              className="h-14 w-auto [:root[data-theme=dark]_&]:hidden"
-            />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={asset("/codelove/codelove-footer-on-dark.png")}
-              alt={CODELOVE.name}
-              width={704}
-              height={144}
-              loading="lazy"
-              className="hidden h-14 w-auto [:root[data-theme=dark]_&]:block"
-            />
-          </a>
+          {/* The CodeLove network, with the parent brand at its right, same as every CodeLove site. Two logo files: dark lettering
+              for the cream theme, white for the dark one. */}
+          <div className="col-span-2 grid gap-10 border-t border-line pt-8 lg:col-span-4 lg:grid-cols-[1fr_auto] lg:items-start">
+            <nav aria-label={`${CODELOVE.name} network`}>
+              <h2 className={heading}>{CODELOVE.name} network</h2>
+              <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-muted sm:grid-cols-3 lg:grid-cols-4">
+                {[{ name: CODELOVE.name, url: CODELOVE.url }, ...CODELOVE.tools].map((site) => (
+                  <li key={site.url}>
+                    <a href={site.url} className="transition-colors hover:text-fg">
+                      {site.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div className="max-w-[260px] lg:justify-self-end">
+              <a href={CODELOVE.url} aria-label={`${CODELOVE.name} — codelove.in`} className="block w-fit">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={asset("/codelove/codelove-footer-on-light.png")}
+                  alt={CODELOVE.name}
+                  width={704}
+                  height={144}
+                  loading="lazy"
+                  className="h-12 w-auto [:root[data-theme=dark]_&]:hidden"
+                />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={asset("/codelove/codelove-footer-on-dark.png")}
+                  alt={CODELOVE.name}
+                  width={704}
+                  height={144}
+                  loading="lazy"
+                  className="hidden h-12 w-auto [:root[data-theme=dark]_&]:block"
+                />
+              </a>
+              {/* What CodeLove is, in one line — same text on every CodeLove site. */}
+              <p className="mt-4 text-sm leading-relaxed text-muted">
+                CodeLove makes free web tools, apps and games for creators, students and developers — simple to use, no hidden fees.
+              </p>
+            </div>
           </div>
         </div>
         <div className="border-t border-line">

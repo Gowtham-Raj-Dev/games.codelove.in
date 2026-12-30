@@ -10,7 +10,7 @@ const sections = () => [
   ...(games.some((g) => g.comingSoon) ? [{ href: "/#coming-soon", label: "Coming soon" }] : []),
   { href: "/#how", label: "How they're made" },
   { href: "/#faq", label: "FAQ" },
-  { href: "/community/", label: "Community" },
+  { href: "/contact/", label: "Contact" },
 ];
 
 export function SiteNav() {
